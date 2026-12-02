@@ -38,43 +38,9 @@ return {
 			"nvim-telescope/telescope.nvim",
 		},
 		opts = {
-			SQL_path = "~/Zotero/zotero.sqlite",
+			zotero_sqlite_path = vim.fn.expand("~/Zotero/zotero.sqlite"),
 			citation_template = "{author}_{year}",
+			filetypes = { "markdown", "pandoc", "rmd", "vimwiki" },
 		},
-		config = function(_, opts)
-			require("zotcite").setup({
-				-- SQL_path = "~/Zotero/zotero.sqlite",
-				-- your options here (see doc/zotcite.txt)
-			})
-		end,
 	},
-	{
-		"jalvesaq/zotcite",
-		dependencies = {
-			"nvim-treesitter/nvim-treesitter",
-			"nvim-telescope/telescope.nvim",
-		},
-		config = function()
-			require("zotcite").setup({
-				opts = {
-					filetypes = { "markdown", "pandoc", "rmd", "vimwiki" },
-				},
-				-- your options here (see doc/zotcite.txt)
-			})
-		end,
-	},
-	-- {
-	-- 	"jalvesaq/zotcite",
-	-- 	dependencies = { "jalvesaq/zotcite" },
-	-- 	opts = {
-	-- 		filetypes = { "markdown", "pandoc", "rmd", "vimwiki" },
-	-- 	},
-	-- },
-	-- {
-	-- 	"lervag/lists.vim",
-	-- 	ft = "md",
-	-- 	-- init = function()
-	-- 	--     vim.g.lists_filetypes = { "md" }
-	-- 	-- end
-	-- },
 }

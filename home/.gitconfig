@@ -10,6 +10,7 @@
     logrl = log --pretty=format:\"%aN %ad %n  - %s\" --date=short
     ldiff = difftool -y -t latex
     wdiff = diff --color-words --ignore-all-space
+	sync = !git pull --rebase && git push
 [credenial "https://git.overleaf.com"]
 	username = ceordonezv@gmail.com
 	helper = cache
@@ -25,3 +26,7 @@ cmd = latexdiff "$LOCAL" "$REMOTE"
     rebase = true
 [credential "https://dev.azure.com"]
 	useHttpPath = true
+[init]
+	defaultBranch = main
+[credential]
+	helper = store

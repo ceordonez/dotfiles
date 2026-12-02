@@ -40,10 +40,11 @@ client.unfocused        #313244 #1e1e2e #6c7086 #313244 #313244
 
 ### Reposo y bloqueo de pantalla
 exec swayidle -w \
-    timeout 240 'swaymsg "output * power off"' \
+    timeout 300 '~/.config/sway/lock.sh' \
+    timeout 600 'swaymsg "output * power off"' \
     resume 'swaymsg "output * power on"' \
-    timeout 300 'systemctl suspend' \
-    before-sleep 'swaylock -f'
+    timeout 900 '~/.config/sway/suspend-on-battery.sh' \
+    before-sleep '~/.config/sway/lock.sh'
 
 bindswitch --locked lid:on exec swaylock -f
 
@@ -81,14 +82,14 @@ bindsym $mod+Shift+Up move up
 bindsym $mod+Shift+Right move right
 
 ### Workspaces
-set $ws1 "1:Claude"
-set $ws2 "2:Terminal"
+set $ws1 "1:Terminal"
+set $ws2 "2:Claude"
 set $ws3 "3:Web"
 set $ws4 "4:Mail"
-set $ws5 "5:Music"
+set $ws5 "5:Files"
 set $ws6 "6:LibreOffice"
-set $ws7 "7"
-set $ws8 "8"
+set $ws7 "7:Reading"
+set $ws8 "8:Music"
 set $ws9 "9"
 
 bindsym $mod+1 workspace number $ws1
@@ -121,12 +122,13 @@ bindsym $mod+Alt+Shift+Left move workspace to output left
 assign [app_id="firefox"] workspace $ws3
 assign [app_id="betterbird"] workspace $ws4
 assign [app_id="org.telegram.desktop"] workspace $ws4
-assign [class="Spotify"] workspace $ws5
+assign [app_id="org.gnome.Nautilus"] workspace $ws5
 assign [app_id="^libreoffice"] workspace $ws6
 assign [class="(?i)^(libreoffice|soffice)"] workspace $ws6
-assign [app_id="^(evince|org.kde.okular|org.pwmt.zathura)$"] workspace $ws6
-assign [app_id="(?i)^zotero$"] workspace $ws6
-assign [class="(?i)^zotero$"] workspace $ws6
+assign [app_id="^(evince|org.kde.okular)$"] workspace $ws7
+assign [app_id="(?i)^zotero$"] workspace $ws7
+assign [class="(?i)^zotero$"] workspace $ws7
+assign [class="Spotify"] workspace $ws8
 
 ### Disposición
 bindsym $mod+v splith
@@ -187,6 +189,10 @@ bindsym $mod+Shift+s exec grim -g "$(slurp)" - | wl-copy
 bar {
     swaybar_command waybar
 }
+
+bindsym --locked XF86AudioPlay  exec playerctl --player=spotify play-pause
+bindsym --locked XF86AudioNext  exec playerctl --player=spotify next
+bindsym --locked XF86AudioPrev  exec playerctl --player=spotify previous
 
 ### Servicios al iniciar
 exec mako
