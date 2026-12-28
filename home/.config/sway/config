@@ -46,9 +46,9 @@ exec swayidle -w \
     timeout 900 '~/.config/sway/suspend-on-battery.sh' \
     before-sleep '~/.config/sway/lock.sh'
 
-bindswitch --locked lid:on exec swaylock -f
+bindswitch --locked lid:on exec ~/.config/sway/lock.sh
 
-bindsym $mod+Ctrl+l exec swaylock -f
+bindsym $mod+Ctrl+l exec ~/.config/sway/lock.sh
 
 ### Atajos básicos
 bindsym $mod+Return exec $term
@@ -90,7 +90,7 @@ set $ws5 "5:Files"
 set $ws6 "6:LibreOffice"
 set $ws7 "7:Reading"
 set $ws8 "8:Music"
-set $ws9 "9"
+set $ws9 "9:Darktable"
 
 bindsym $mod+1 workspace number $ws1
 bindsym $mod+2 workspace number $ws2
